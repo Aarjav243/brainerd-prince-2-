@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Brainerd Prince — Philosopher, Educator, Social Entrepreneur</title>
+  <meta name="description" content="Dr. Brainerd Prince — philosopher, academic researcher, media scholar, and social entrepreneur working across the UK, Europe, South East Asia, and India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Tokens ───────────────────────────────────── */
+    :root {
+      --bg:           #FDFAF4;
+      --fg:           #1C1712;
+      --fg-2:         #57534E;
+      --fg-3:         #A8A29E;
+      --accent:       #B45309;
+      --accent-pale:  #FEF3C7;
+      --surface:      #F0EBE0;
+      --border:       #E2DDD4;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body:    'Lora', Georgia, serif;
+      --font-ui:      'DM Sans', system-ui, sans-serif;
+
+      --ease-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ── Reset ────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 1.15vw, 1.125rem);
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Grain overlay ────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 9000;
+      pointer-events: none;
+      opacity: 0.033;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 250px 250px;
+    }
+
+    /* ── Utility ──────────────────────────────────── */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(2rem, 8vw, 8rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--accent);
+    }
+    .eyebrow::before { display: none; }
+
+    /* ── Scroll reveal ────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity   0.8s var(--ease-out-expo),
+        transform 0.8s var(--ease-out-expo);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .d1 { transition-delay: 0.05s; }
+    .d2 { transition-delay: 0.1s; }
+    .d3 { transition-delay: 0.15s; }
+    .d4 { transition-delay: 0.2s; }
+    .d5 { transition-delay: 0.25s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+      }
+      .hero-tag, .hero-dr, .hero-name,
+      .hero-role, .hero-quote, .hero-bio,
+      .hero-cta, .hero-footer {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .scroll-line::after { animation: none !important; }
+    }
+
+    /* ── Navigation ───────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity   0.55s var(--ease-expo),
+        transform 0.55s var(--ease-expo);
+    }
+    nav.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      background: rgba(22, 17, 10, 0.87);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 9999px;
+      padding: 0.4rem 0.5rem;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+      gap: 0.125rem;
+    }
+    .nav-monogram {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--accent);
+      padding: 0.375rem 0.875rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      margin-right: 0.25rem;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    .nav-pill a {
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: rgba(253, 250, 244, 0.7);
+      padding: 0.4rem 0.875rem;
+      border-radius: 9999px;
+      letter-spacing: 0.01em;
+      transition:
+        background 0.28s var(--ease-expo),
+        color      0.28s var(--ease-expo);
+      white-space: nowrap;
+    }
+    .nav-pill a:hover,
+    .nav-pill a.active {
+      background: rgba(255, 255, 255, 0.09);
+      color: #FDFAF4;
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    #hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding:
+        clamp(6rem, 15vh, 12rem)
+        clamp(1.5rem, 5vw, 5rem)
+        clamp(3rem, 7vh, 5rem);
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Atmospheric warm glow */
+    #hero::after {
+      content: '';
+      position: fixed;
+      top: -15%;
+      right: -5%;
+      width: 55%;
+      height: 75%;
+      background: radial-gradient(ellipse, rgba(180, 83, 9, 0.07) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: clamp(4rem, 8vw, 8rem);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-divider {
+      width: 1px;
+      height: 100%;
+      background: var(--border);
+    }
+
+    .hero-left {}
+
+    .hero-tag {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.75s var(--ease-expo) 0.15s forwards;
+    }
+
+    .hero-dr {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--fg-2);
+      display: block;
+      opacity: 0;
+      animation: fadeUp 0.85s var(--ease-expo) 0.28s forwards;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10.5vw, 9.5rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+      display: block;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-expo) 0.38s forwards;
+    }
+
+    .hero-role {
+      margin-top: 2.25rem;
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      font-style: italic;
+      color: var(--fg-2);
+      line-height: 1.65;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-expo) 0.55s forwards;
+    }
+
+    .hero-right {
+      padding-bottom: 0.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 2.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-quote {
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-expo) 0.65s forwards;
+    }
+    .hero-quote-mark {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      line-height: 0.6;
+      color: var(--accent);
+      opacity: 0.25;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .hero-quote p {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+      font-style: italic;
+      color: var(--fg);
+      line-height: 1.75;
+      max-width: 36ch;
+    }
+
+    .hero-bio {
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--fg-2);
+      line-height: 1.85;
+      max-width: 42ch;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-expo) 0.78s forwards;
+    }
+
+    .hero-cta {
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-expo) 0.9s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--fg);
+      border-radius: 9999px;
+      padding: 0.75rem 0.875rem 0.75rem 1.625rem;
+      transition:
+        background  0.32s var(--ease-expo),
+        transform   0.32s var(--ease-expo),
+        box-shadow  0.32s var(--ease-expo);
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(180, 83, 9, 0.28);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.875rem;
+      height: 1.875rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+      transition: transform 0.32s var(--ease-expo);
+    }
+    .btn-primary:hover .btn-icon {
+      transform: translate(2px, -2px);
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4rem;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-expo) 1.0s forwards;
+    }
+
+    .hero-countries {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.375rem;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--fg-3);
+    }
+    .hero-countries span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .hero-countries span::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .scroll-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      flex-shrink: 0;
+    }
+    .scroll-line {
+      width: 2rem;
+      height: 1px;
+      background: var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-100%);
+      animation: linePulse 2.2s var(--ease-expo) 1.6s infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes linePulse {
+      0%   { transform: translateX(-100%); }
+      50%  { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* ── Section base ─────────────────────────────── */
+    section { padding: clamp(8rem, 15vh, 12rem) 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ── About ────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 240px 1px 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .about-divider {
+      width: 1px;
+      height: 100%;
+      background: var(--border);
+    }
+    .about-sidebar { position: sticky; top: 8rem; }
+
+    .about-intro {
+      font-family: var(--font-body);
+      font-size: clamp(1.1875rem, 2vw, 1.5625rem);
+      line-height: 1.85;
+      color: var(--fg);
+      max-width: 58ch;
+      margin-bottom: 4.5rem;
+    }
+    .about-intro em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .about-body {
+      font-size: 1rem;
+      color: var(--fg-2);
+      line-height: 1.875;
+      max-width: 62ch;
+      margin-bottom: 1.625rem;
+    }
+
+    .fields {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 3.5rem;
+    }
+    .fields li {
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--fg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.5rem 1.125rem;
+      transition:
+        background    0.28s var(--ease-expo),
+        color         0.28s var(--ease-expo),
+        border-color  0.28s var(--ease-expo),
+        transform     0.28s var(--ease-expo);
+      cursor: default;
+    }
+    .fields li:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ── Teaching ─────────────────────────────────── */
+    .teaching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+    .teaching-divider {
+      width: 1px;
+      height: 100%;
+      background: var(--border);
+    }
+
+    .section-headline {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 2rem 0 3.5rem;
+    }
+    .section-headline em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--fg-2);
+    }
+
+    .teaching-body {
+      font-size: 1rem;
+      color: var(--fg-2);
+      line-height: 1.875;
+      max-width: 54ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .prog-card {
+      margin-top: 3.5rem;
+      padding: 3rem;
+      background: var(--surface);
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .prog-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+    .prog-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3125rem;
+      font-weight: 600;
+      color: var(--fg);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .prog-card p {
+      font-size: 0.9375rem;
+      color: var(--fg-2);
+      line-height: 1.75;
+    }
+
+    .conf-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .conf-item {
+      padding: 1.375rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .conf-item:first-child { border-top: 1px solid var(--border); }
+    .conf-region {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .conf-name {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--fg);
+      line-height: 1.55;
+    }
+
+    /* ── Impact ───────────────────────────────────── */
+    .impact-head { margin-bottom: 3.75rem; }
+    .impact-head .section-headline { margin-top: 1.375rem; }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 2.5rem;
+    }
+
+    /* Base card */
+    .pcard {
+      border-radius: 0.5rem;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s var(--ease-expo);
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .pcard:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px -12px rgba(28, 23, 18, 0.12);
+    }
+
+    .pcard-body {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* Touch India Trust — feature */
+    .pcard--trust {
+      grid-row: 1 / 3;
+      background: var(--fg);
+      border: none;
+    }
+    .pcard--trust .pcard-body {
+      padding: 3rem;
+      min-height: 40rem;
+    }
+    .pcard--trust .ptag    { color: var(--bg); border-color: rgba(255,255,255,0.2); }
+    .pcard--trust .pname   { color: var(--bg); font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 300; line-height: 1.1; }
+    .pcard--trust .pdesc   { color: rgba(255, 255, 255, 0.7); }
+    .pcard--trust .plink   { color: #FCD34D; }
+
+    /* The Tent */
+    .pcard--tent {
+      background: var(--surface);
+    }
+    .pcard--tent .pcard-body { min-height: 18rem; }
+
+    /* InTouch India */
+    .pcard--intouch {
+      background: var(--surface);
+    }
+    .pcard--intouch .pcard-body { min-height: 18rem; }
+
+    /* Shiksha Rath — sage green tint, full width */
+    .pcard--shiksha {
+      grid-column: 2 / 4;
+      background: rgba(52, 101, 71, 0.07);
+      border: 1px solid rgba(52, 101, 71, 0.16);
+    }
+    .pcard--shiksha .pcard-body {
+      flex-direction: row;
+      align-items: center;
+      gap: 5rem;
+      min-height: 15rem;
+    }
+    .pcard--shiksha .shiksha-text { flex: 1; }
+    .pcard--shiksha .shiksha-cta  { flex-shrink: 0; }
+    .pcard--shiksha .ptag  { color: #2D6A4F; border-color: rgba(52, 101, 71, 0.28); }
+    .pcard--shiksha .plink { color: #2D6A4F; }
+
+    /* Shared card parts */
+    .ptag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.35rem 0.875rem;
+      width: fit-content;
+    }
+    .pname {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--fg);
+      margin: 1rem 0 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .pdesc {
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--fg-2);
+      max-width: 38ch;
+      flex-grow: 1;
+    }
+    .plink {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 1.5rem;
+      width: fit-content;
+      transition: gap 0.28s var(--ease-expo);
+    }
+    .plink:hover { gap: 0.7rem; }
+
+    /* ── Contact ──────────────────────────────────── */
+    #contact {
+      background: var(--fg);
+      color: var(--bg);
+      padding: clamp(5rem, 9vh, 8rem) 0;
+      border-top: none;
+    }
+    #contact + footer { background: var(--fg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: center;
+    }
+
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      color: var(--bg);
+    }
+    .contact-headline em {
+      font-style: italic;
+      color: rgba(253, 217, 163, 0.85);
+    }
+
+    .contact-sub {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      font-style: italic;
+      color: rgba(253, 250, 244, 0.48);
+      line-height: 1.65;
+      margin-top: 1.75rem;
+      max-width: 34ch;
+    }
+
+    .contact-right {}
+    .contact-intro {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: rgba(253, 250, 244, 0.6);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 44ch;
+    }
+
+    .citem {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .citem:first-of-type { border-top: 1px solid rgba(255,255,255,0.08); }
+    .clabel {
+      font-family: var(--font-ui);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 244, 0.3);
+      margin-bottom: 0.25rem;
+    }
+    .cval {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      color: rgba(253, 250, 244, 0.85);
+      transition: color 0.25s var(--ease-expo);
+    }
+    .cval:hover { color: rgba(253, 217, 163, 0.95); }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: var(--fg);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 1.875rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(253, 250, 244, 0.32);
+    }
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      color: rgba(253, 250, 244, 0.22);
+    }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero-main {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+      .hero-right { justify-content: flex-start; }
+      .hero-name  { font-size: clamp(3.5rem, 13vw, 5.5rem); }
+
+      .about-grid, .teaching-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .hero-divider, .about-divider, .teaching-divider { display: none; }
+      .about-sidebar { position: static; }
+
+      .impact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .pcard--trust {
+        grid-row: auto;
+        grid-column: 1 / 3;
+      }
+      .pcard--trust .pcard-body { min-height: 22rem; }
+      .pcard--shiksha { grid-column: 1 / 3; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 600px) {
+      #hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .hero-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .hero-countries { gap: 0.875rem; }
+
+      .impact-grid { grid-template-columns: 1fr; }
+      .pcard--trust  { grid-column: auto; grid-row: auto; }
+      .pcard--shiksha { grid-column: auto; }
+      .pcard--shiksha .pcard-body {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        min-height: auto;
+      }
+      .pcard--trust .pcard-body { min-height: 24rem; }
+
+      .contact-headline { font-size: clamp(2.75rem, 13vw, 4rem); }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────── -->
+  <nav id="nav" aria-label="Main navigation">
+    <div class="nav-pill">
+      <span class="nav-monogram">BP</span>
+      <a href="#about">About</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────── -->
+  <section id="hero" aria-labelledby="hero-name">
+    <div class="hero-main">
+
+      <div class="hero-left">
+        <p class="hero-tag" aria-hidden="true">Philosopher · Educator · Social Entrepreneur</p>
+        <div>
+          <span class="hero-dr">Dr.</span>
+          <span class="hero-name" id="hero-name" aria-label="Brainerd Prince">Brainerd<br>Prince</span>
+        </div>
+        <p class="hero-role">
+          Bridging intellectual rigour<br>with grassroots human impact
+        </p>
+      </div>
+
+      <div class="hero-divider"></div>
+
+      <div class="hero-right">
+        <blockquote class="hero-quote">
+          <span class="hero-quote-mark" aria-hidden="true">"</span>
+          <p>For fifteen years, across four continents, he has worked where philosophy meets the street, and ideas become lives changed.</p>
+        </blockquote>
+        <p class="hero-bio">
+          Researcher, media scholar, and social entrepreneur. Founder of Touch India Trust. Architect of learning journeys from North Delhi to UK doctoral programmes.
+        </p>
+        <div class="hero-cta">
+          <a href="#about" class="btn-primary">
+            Explore his work
+            <span class="btn-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-footer">
+      <div class="hero-countries" role="list" aria-label="Regions where Dr. Prince has taught and worked">
+        <span role="listitem">United Kingdom</span>
+        <span role="listitem">Europe</span>
+        <span role="listitem">South East Asia</span>
+        <span role="listitem">India</span>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-line"></div>
+        Scroll
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ──────────────────────────────────── -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-sidebar reveal">
+          <span class="eyebrow" id="about-heading">About</span>
+        </div>
+
+        <div class="about-divider"></div>
+
+        <div>
+          <p class="about-intro reveal d1">
+            Dr. Brainerd Prince is a scholar whose work refuses to stay in one lane. He moves between <em>philosophy and religion</em>, media theory, academic research, and hands-on social entrepreneurship with the ease of someone who sees them all as one conversation.
+          </p>
+          <p class="about-body reveal d2">
+            Over fifteen years, he has taught courses, presented at conferences and consultations, and collaborated with universities and institutions across the United Kingdom, Europe, South East Asia, and India. His academic practice is built on the conviction that ideas matter most when they reach people who need them.
+          </p>
+          <p class="about-body reveal d3">
+            He has developed and directed a year-long PhD Preparatory Programme through which several students from the Global South have received admission into UK universities, opening doors that structural inequality had shut. The work is patient, precise, and deeply personal.
+          </p>
+          <ul class="fields reveal d4" aria-label="Fields of interest and expertise">
+            <li>Philosophy &amp; Religion</li>
+            <li>Academic Research</li>
+            <li>Media &amp; Communication</li>
+            <li>Business &amp; Entrepreneurship</li>
+            <li>Social Engagement</li>
+            <li>Global South Education</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Teaching & Research ────────────────────── -->
+  <section id="teaching" aria-labelledby="teaching-heading">
+    <div class="container">
+      <div class="teaching-grid">
+
+        <div class="teaching-left">
+          <span class="eyebrow reveal" id="teaching-heading">Teaching &amp; Research</span>
+          <h2 class="section-headline reveal d1">
+            Fifteen years<br>
+            <em>across four<br>continents.</em>
+          </h2>
+          <p class="teaching-body reveal d2">
+            Dr. Prince has taught courses and presented papers at universities and institutions spanning the United Kingdom, Europe, South East Asia, and India. His teaching draws equally from rigorous scholarship and lived experience, making him a sought-after voice in interdisciplinary academic spaces.
+          </p>
+          <p class="teaching-body reveal d3">
+            His research engagements span philosophy of religion, media and communication studies, and the intersection of academic knowledge with social transformation. He has participated in conferences and consultations at the highest levels of academic exchange.
+          </p>
+          <div class="prog-card reveal d4">
+            <h3>PhD Preparatory Programme</h3>
+            <p>A year-long programme designed and directed by Dr. Prince to prepare students from the Global South for doctoral study at UK universities. Multiple graduates have secured admission into leading institutions, bridging the access gap in international higher education, one scholar at a time.</p>
+          </div>
+        </div>
+
+        <div class="teaching-divider"></div>
+
+        <div class="teaching-right">
+          <ul class="conf-list reveal d2" aria-label="Regions and disciplines of academic engagement">
+            <li class="conf-item">
+              <p class="conf-region">United Kingdom</p>
+              <p class="conf-name">University lectures, doctoral consultation, and academic programme development</p>
+            </li>
+            <li class="conf-item">
+              <p class="conf-region">Europe</p>
+              <p class="conf-name">Conferences and research collaborations across European academic institutions</p>
+            </li>
+            <li class="conf-item">
+              <p class="conf-region">South East Asia</p>
+              <p class="conf-name">Visiting faculty engagements and consultation at regional universities</p>
+            </li>
+            <li class="conf-item">
+              <p class="conf-region">India</p>
+              <p class="conf-name">Academic engagements, social research partnerships, and institutional consulting</p>
+            </li>
+            <li class="conf-item">
+              <p class="conf-region">Disciplines</p>
+              <p class="conf-name">Philosophy, Religion, Media Studies, Communication Theory, Research Methodology</p>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Social Impact ──────────────────────────── -->
+  <section id="impact" aria-labelledby="impact-heading">
+    <div class="container">
+
+      <div class="impact-head reveal">
+        <span class="eyebrow" id="impact-heading">Social Engagement</span>
+        <h2 class="section-headline" style="max-width: 18ch;">
+          Ideas that reach<br><em>the street.</em>
+        </h2>
+      </div>
+
+      <div class="impact-grid">
+
+        <!-- Touch India Trust -->
+        <div class="pcard pcard--trust reveal">
+          <div class="pcard-body">
+            <div>
+              <span class="ptag">Foundation</span>
+              <h3 class="pname">Touch India Trust</h3>
+              <p class="pdesc">
+                A foundation for social engagement through education. Dr. Prince established Touch India Trust to create lasting change at the intersection of learning and community, running multiple projects across North Delhi and beyond. The trust is the institutional home for his most sustained work.
+              </p>
+            </div>
+            <div>
+              <a href="#contact" class="plink">
+                Get in touch
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                  <path d="M2.5 10.5L10.5 2.5M10.5 2.5H5.5M10.5 2.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Tent -->
+        <div class="pcard pcard--tent reveal d1">
+          <div class="pcard-body">
+            <div>
+              <span class="ptag">Student Café</span>
+              <h3 class="pname">The Tent</h3>
+              <p class="pdesc">
+                A café with a difference for university students. More than coffee: a space built for conversation, belonging, and formation among young people navigating higher education.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- InTouch India -->
+        <div class="pcard pcard--intouch reveal d2">
+          <div class="pcard-body">
+            <div>
+              <span class="ptag">RNI Registered</span>
+              <h3 class="pname">InTouch India</h3>
+              <p class="pdesc">
+                A monthly youth magazine registered with the Registrar of Newspapers for India, giving young voices a platform, a readership, and a record.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shiksha Rath -->
+        <div class="pcard pcard--shiksha reveal d3">
+          <div class="pcard-body">
+            <div class="shiksha-text">
+              <span class="ptag">Education Programme</span>
+              <h3 class="pname">Shiksha Rath</h3>
+              <p class="pdesc">
+                An educational intervention for underprivileged slum children in North Delhi. Building access to learning where the system has not yet reached, one child at a time.
+              </p>
+            </div>
+            <div class="shiksha-cta">
+              <a href="https://shiksharath.org" target="_blank" rel="noopener noreferrer" class="plink">
+                shiksharath.org
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                  <path d="M2.5 10.5L10.5 2.5M10.5 2.5H5.5M10.5 2.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ────────────────────────────────── -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div>
+          <h2 class="contact-headline reveal" id="contact-heading">
+            Let's<br><em>connect.</em>
+          </h2>
+          <p class="contact-sub reveal d1">
+            For speaking engagements, academic collaborations, or to learn more about his social projects.
+          </p>
+        </div>
+
+        <div class="contact-right">
+          <p class="contact-intro reveal d1">
+            Dr. Prince welcomes enquiries from universities, research institutions, conference organisers, and NGOs working at the intersection of education and social change.
+          </p>
+          <div class="citem reveal d2">
+            <p class="clabel">Email</p>
+            <a href="mailto:brainerd@touchindiatrust.org" class="cval">brainerd@touchindiatrust.org</a>
+          </div>
+          <div class="citem reveal d3">
+            <p class="clabel">Organisation</p>
+            <span class="cval" style="cursor:default;">Touch India Trust</span>
+          </div>
+          <div class="citem reveal d4">
+            <p class="clabel">Shiksha Rath</p>
+            <a href="https://shiksharath.org" target="_blank" rel="noopener noreferrer" class="cval">shiksharath.org</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-name">Dr. Brainerd Prince</span>
+        <span class="footer-copy">© 2025</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Nav: appear after hero leaves viewport ── */
+    const nav    = document.getElementById('nav');
+    const hero   = document.getElementById('hero');
+    const links  = nav.querySelectorAll('a');
+
+    new IntersectionObserver(([e]) => {
+      nav.classList.toggle('visible', !e.isIntersecting);
+    }, { threshold: 0.08 }).observe(hero);
+
+    /* ── Active nav link on scroll ─────────────── */
+    const sections = document.querySelectorAll('section[id]');
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l =>
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)
+          );
+        }
+      });
+    }, { threshold: 0.35 }).observe(sections[0]);
+
+    sections.forEach(s =>
+      new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            links.forEach(l =>
+              l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)
+            );
+          }
+        });
+      }, { threshold: 0.35 }).observe(s)
+    );
+
+    /* ── Scroll reveal ──────────────────────────── */
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          ro.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* ── Hero name scramble ─────────────────────── */
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const nameEl = document.getElementById('hero-name');
+      const CHARS  = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const LINES  = ['Brainerd', 'Prince'];
+      const TOTAL  = 32;
+      let frame    = 0;
+      let raf;
+
+      function tick() {
+        const progress = frame / TOTAL;
+        nameEl.innerHTML = LINES.map(line =>
+          line.split('').map((ch, i) =>
+            (i / line.length) < (progress * 1.6)
+              ? ch
+              : CHARS[Math.floor(Math.random() * CHARS.length)]
+          ).join('')
+        ).join('<br>');
+
+        frame++;
+        if (frame <= TOTAL + 4) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          nameEl.innerHTML = 'Brainerd<br>Prince';
+          cancelAnimationFrame(raf);
+        }
+      }
+
+      setTimeout(tick, 550);
+    }
+  </script>
+
+</body>
+</html>
